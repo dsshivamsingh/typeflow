@@ -1,34 +1,71 @@
-# TypeFlow
+<div align="center">
 
-**A Windows desktop text-entry automation tool.** TypeFlow helps enter reusable snippets, test data or documentation into an authorised application without manually retyping it. It is an expanded, modular version of a simple PyAutoGUI AutoTyper.
+# ⌨️ TypeFlow
 
-## Features
+### Smart Desktop AutoTyper
 
-- Paste text into the built-in editor or import UTF-8 / UTF-8-BOM text files; save edited text as a new file.
-- Paced ASCII keyboard mode (10–300 WPM) with configurable countdown (1–30 seconds) and extra pause after each line break (0–5 seconds).
-- Unicode clipboard mode for Hindi, emoji and other Unicode characters (a single Ctrl+V; no artificial per-character speed).
-- Character, word and line counts, estimated duration and progress.
-- Start, pause, resume and stop buttons plus global Windows shortcuts.
-- Optional minimise on start; the interface stays responsive via a worker thread.
-- Destination-window guard: after the countdown, input is locked to the foreground window; changing windows pauses input and requires an explicit resume.
-- PyAutoGUI mouse-corner emergency fail-safe.
-- Dark / light themes and saved preferences.
-- Optional local SQLite metadata history, CSV export and clear-history action. Typed content and document paths are not stored in the history.
-- Unit tests, optional PyInstaller Windows executable build, and GitHub Actions CI.
+**Write once. Automate repetitive text entry.**
 
-## Requirements
+A lightweight Windows desktop application for controlled, reusable text-entry automation, built with Python and Tkinter.
+
+![Version](https://img.shields.io/badge/version-1.0.0-blue?style=for-the-badge)
+![Python](https://img.shields.io/badge/Python-3.12%20%7C%203.13-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?style=for-the-badge)
+![GUI](https://img.shields.io/badge/GUI-Tkinter-555555?style=for-the-badge)
+
+[Download EXE](https://github.com/dsshivamsingh/typeflow/raw/main/dist/TypeFlow.exe) · [Installation](#-installation-from-source) · [Features](#-features) · [Usage](#-getting-started)
+
+</div>
+
+---
+
+## 📖 Overview
+
+TypeFlow turns reusable snippets, test data and documentation into automated text input for authorised Windows applications. It expands a simple PyAutoGUI script into a modular desktop tool with configurable typing speed, Unicode support, safety controls and local preferences.
+
+> **Designed for:** repetitive text entry, software testing, documentation and demonstrations in applications where automation is permitted.
+
+## 🛠️ Tech stack
+
+| Technology | Purpose |
+| :--- | :--- |
+| Python | Application logic |
+| Tkinter | Desktop interface |
+| PyAutoGUI | Keyboard automation |
+| pyperclip | Unicode clipboard input |
+| SQLite | Optional local metadata history |
+| Windows API | Global shortcuts and foreground-window checks |
+| PyInstaller | Standalone executable packaging |
+| GitHub Actions | Automated testing and build workflow |
+
+## ✨ Features
+
+| Feature | Description |
+| :--- | :--- |
+| 📝 Text editor | Enter, import and save UTF-8 / UTF-8-BOM text files. |
+| ⌨️ Smart typing | Adjustable 10–300 WPM, 1–30 second countdown and 0–5 second line delay. |
+| 🌐 Unicode support | Paste Hindi, emoji and international text using clipboard mode. |
+| 📊 Live statistics | Character, word and line counts, estimated duration and progress. |
+| 🎮 Run controls | Start, pause, resume and stop with buttons or global shortcuts. |
+| 🛡️ Focus protection | Automatically pause when the destination window changes. |
+| 🚨 Emergency stop | PyAutoGUI mouse-corner fail-safe. |
+| 🎨 Personalisation | Light/dark themes, saved preferences and optional minimise on start. |
+| 🗃️ Local history | Optional SQLite metadata history, CSV export and clear-history controls. |
+| ⚙️ Developer friendly | Responsive worker thread, unit tests, PyInstaller build and GitHub Actions CI. |
+
+## 📋 Requirements
 
 - Windows 10 or 11.
 - Python 3.12 or 3.13 recommended, with Tkinter (included with standard Windows Python).
 - PyAutoGUI and pyperclip. No network calls are made by the application itself.
 
-## Use the included Windows application
+## 📥 Quick start — Windows executable
 
 A prebuilt Windows executable is included at [`dist/TypeFlow.exe`](dist/TypeFlow.exe). Download it from this repository and run it on Windows; Python does not need to be installed for this packaged application.
 
 The executable is unsigned. Only run it if you trust this project and have verified the file; do not bypass Windows security warnings.
 
-## Install and run using VS Code / PowerShell
+## 💻 Installation from source
 
 Clone the repository and enter its folder, or download and extract the repository ZIP:
 
@@ -51,7 +88,7 @@ If activation is blocked, use the first method instead of changing execution pol
 
 If pip cannot resolve `pypi.org`, fix network/DNS connectivity before installing. Using a package name alone will not resolve a failed network connection.
 
-## First run (recommended: Notepad)
+## 🚀 Getting started
 
 1. Open Windows Notepad with a blank document.
 2. Launch TypeFlow.
@@ -63,7 +100,7 @@ If pip cannot resolve `pypi.org`, fix network/DNS connectivity before installing
 
 Keyboard mode preserves spaces, tabs and line breaks in the input stream, but the destination application may interpret Tab/Enter as navigation or submission and may perform auto-indent or auto-correction. Test before entering large amounts of text.
 
-### Shortcuts
+### ⌨️ Keyboard shortcuts
 
 | Shortcut | Action |
 | --- | --- |
@@ -89,7 +126,7 @@ Shortcuts are registered with the Windows API, not a key logger. If Windows or a
 
 WPM is estimated with five characters per word. The estimate excludes OS overhead, pauses and destination processing. Clipboard mode's estimate is the initial countdown plus an unspecified paste time.
 
-## Data and privacy
+## 🔒 Data and privacy
 
 Preferences and history live in `%LOCALAPPDATA%\TypeFlow\` on Windows:
 
@@ -98,7 +135,7 @@ Preferences and history live in `%LOCALAPPDATA%\TypeFlow\` on Windows:
 
 No typed text, source paths, window titles or destinations are recorded in history. Disable history via the checkbox, or clear previous history from the History tab. CSV exports are saved only where you choose. Clipboard mode leaves the supplied content on the system clipboard; avoid sensitive content if clipboard history or syncing is enabled. The application does not transmit content over the network. Settings and history are unencrypted local files.
 
-## Architecture
+## 🏗️ Project architecture
 
 ```
 TypeFlow/
@@ -144,7 +181,7 @@ flowchart TD
   J --> K[Optional metadata-only SQLite history]
 ```
 
-## Tests
+## 🧪 Testing
 
 ```powershell
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
@@ -162,7 +199,7 @@ The unit tests use a fake input backend; they do not send real keyboard input. T
 - [ ] Check history privacy toggle, CSV export and clear history.
 - [ ] Run the packaged executable and repeat a small Notepad test.
 
-## Build a standalone Windows EXE
+## 📦 Build a standalone Windows EXE
 
 From the project root with the virtual environment already created:
 
@@ -173,11 +210,11 @@ From the project root with the virtual environment already created:
 
 The resulting binary should be at `dist\TypeFlow.exe`. Alternatively run `build.ps1` from an authorised PowerShell environment; it also runs the tests. Do not bypass local security policy to execute scripts. PyInstaller packages for its own OS, so build on Windows. The included executable is unsigned, and Windows may flag unsigned downloads.
 
-## GitHub Actions
+## 🔄 GitHub Actions
 
-GitHub Actions runs core tests on Python 3.12 and 3.13. Use the **Run workflow** button in Actions to also build a downloadable Windows executable artifact. Choose a licence (e.g. MIT if appropriate) before making the repository open source; no licence is selected on your behalf.
+GitHub Actions runs core tests on Python 3.12 and 3.13. Use the **Run workflow** button in Actions to also build a downloadable Windows executable artifact. 
 
-## Limitations and responsible use
+## ⚠️ Limitations and responsible use
 
 - Windows-only desktop backend; unit tests can run on other platforms with Python.
 - The foreground guard checks the top-level window, not individual fields. A tab or control change inside the same window may redirect input. A very small race between focus checks and synthetic input is possible.
@@ -190,6 +227,18 @@ GitHub Actions runs core tests on Python 3.12 and 3.13. Use the **Run workflow**
 This initial version has automated core tests, but requires real Windows GUI/input and packaging validation before production use.
 
 
-## License
+## 📄 License
 
-This project is released under the MIT License. See [LICENSE](LICENSE) for details.
+The supplied README identifies this project as MIT-licensed. See [LICENSE](LICENSE) for details. Ensure the licence file is included in the repository.
+
+---
+
+<div align="center">
+
+**Developed by [Shivam Singh](https://github.com/dsshivamsingh)**
+
+[GitHub profile](https://github.com/dsshivamsingh) · [Report an issue](https://github.com/dsshivamsingh/typeflow/issues)
+
+If you find TypeFlow useful, consider giving the repository a ⭐.
+
+</div>
