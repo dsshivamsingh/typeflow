@@ -1,0 +1,6 @@
+Hello from TypeFlow!
+
+This tool helps enter reusable text in applications.
+    Indented lines are preserved by the input engine.
+
+Try this file in Notepad first.
