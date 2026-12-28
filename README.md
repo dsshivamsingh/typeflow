@@ -188,3 +188,8 @@ GitHub Actions runs core tests on Python 3.12 and 3.13. Use the **Run workflow**
 - Use this tool only in applications where you have authorisation to automate text entry. Avoid password fields, live terminals, submission forms and any application that prohibits automation.
 
 This initial version has automated core tests, but requires real Windows GUI/input and packaging validation before production use.
+
+
+## License
+
+This project is released under the MIT License. See [LICENSE](LICENSE) for details.
